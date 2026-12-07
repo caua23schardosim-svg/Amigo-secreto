@@ -1,0 +1,11 @@
+{
+  "name": "amigo-secreto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de amigo secreto com salas e sorteio privado",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
