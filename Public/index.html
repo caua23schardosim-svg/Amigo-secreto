@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Amigo Secreto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Amigo Secreto início"><span class="brand-icon">✦</span> segredo<span class="brand-dot">.</span></a>
+      <span class="top-note"><span class="live-dot"></span> seu sorteio começa aqui</span>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>🎁</span> A brincadeira mais esperada do ano</div>
+        <h1>Um presente.<br><span>Uma surpresa.</span><br>Uma boa história.</h1>
+        <p>Reúna a galera, crie sua sala e deixe o sorteio escolher quem vai presentear quem. O segredo fica entre vocês.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="show-create">Criar uma sala <span>↗</span></button>
+          <button class="btn btn-secondary" id="show-join">Entrar em uma sala</button>
+        </div>
+        <div class="trust"><span>🔒</span> Resultado individual e privado</div>
+      </div>
+      <div class="gift-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
+        <div class="gift"><div class="gift-lid"></div><div class="gift-box"><div class="ribbon-v"></div><div class="ribbon-h"></div></div><div class="bow"><i></i><i></i></div></div>
+        <div class="gift-caption">feito pra compartilhar<br><b>momentos especiais</b></div>
+      </div>
+    </section>
+
+    <section id="entry" class="panel hidden">
+      <button class="back" id="back-home">← Voltar</button>
+      <div class="panel-heading"><div class="panel-icon">🎄</div><div><div class="eyebrow">Bora organizar?</div><h2 id="entry-title">Criar uma sala</h2><p id="entry-desc">Você será o administrador do sorteio.</p></div></div>
+      <form id="entry-form">
+        <label for="person-name">Seu nome</label>
+        <input id="person-name" maxlength="32" placeholder="Como podemos te chamar?" autocomplete="name" required>
+        <div id="code-wrap" class="hidden"><label for="room-code">Código da sala</label><input id="room-code" maxlength="5" placeholder="Ex.: A7K2P" autocomplete="off"></div>
+        <button class="btn btn-primary full" id="entry-submit" type="submit">Criar minha sala <span>↗</span></button>
+      </form>
+      <p class="fineprint">Sem cadastro e sem complicação. É só entrar e participar.</p>
+    </section>
+
+    <section id="room" class="panel hidden">
+      <div class="room-top">
+        <div><div class="eyebrow">Sua sala está pronta</div><h2>Amigo secreto</h2><p id="room-subtitle">Compartilhe o código com a galera.</p></div>
+        <div class="room-badge">🎁</div>
+      </div>
+      <div class="code-card"><div><span class="mini-label">CÓDIGO DA SALA</span><strong id="room-code-display">-----</strong></div><button id="copy-code" class="copy-btn">Copiar código</button></div>
+      <div class="people-head"><div><h3>Quem já chegou?</h3><p id="people-count">0 participantes</p></div><span class="waiting-pill"><i></i> aguardando</span></div>
+      <div id="people-list" class="people-list"></div>
+      <div id="leader-area" class="leader-area hidden">
+        <div class="leader-tip"><span>👑</span><p><b>Você é o administrador.</b><br>Quando todos estiverem na sala, é só iniciar o sorteio.</p></div>
+        <button id="start-draw" class="btn btn-primary full">Iniciar sorteio <span>✦</span></button>
+      </div>
+      <div id="guest-area" class="leader-tip"><span>⏳</span><p><b>Agora é só esperar!</b><br>O administrador vai iniciar o sorteio quando todos entrarem.</p></div>
+      <div id="result" class="result hidden"><div class="result-confetti">✦ ✧ ✦</div><div class="eyebrow">Seu amigo secreto é...</div><h2 id="result-name"></h2><p>Shhh! Não conta pra ninguém 🤫</p><button id="copy-result" class="btn btn-secondary full">Copiar meu resultado</button></div>
+    </section>
+
+    <footer>feito com carinho <span>♥</span> para reunir a galera</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
